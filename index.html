@@ -209,12 +209,15 @@ t
   document.getElementById("status").innerText=
    "Data berhasil diperbarui • Sumber: Biquote";
 
- }catch(error){
-  document.getElementById("status").innerText=
-   "Gagal mengambil data: "+error.message;
-  document.getElementById("reason").innerText=
-   "Periksa koneksi internet atau sumber data.";
- }
+ catch(error){
+  console.error("ERROR XAUUSD:", error);
+
+  document.getElementById("status").textContent =
+    "GAGAL MEMUAT DATA: " + error.message;
+
+  document.getElementById("signal").textContent = "ERROR";
+  document.getElementById("signal").className = "signal sell";
+}
 }
 
 loadAll();
