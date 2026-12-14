@@ -3,225 +3,175 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TRADER TAIWAN GOLD ANALYSIS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>TRADER TAIWAN GOLD</title>
+
 <style>
-body{margin:0;background:#080808;color:#fff;font-family:Arial;padding:12px}
-header{text-align:center;color:#d6ad45;padding:15px}
-.card{background:#151515;border:1px solid #80652b;border-radius:12px;padding:15px;margin:12px 0}
-h2{color:#d6ad45;font-size:18px}
-select,button{width:100%;padding:12px;margin:8px 0;background:#222;color:white;border:1px solid #b9974c;border-radius:7px}
-button{background:#c9a34c;color:#080808;font-weight:bold}
-iframe{width:100%;height:480px;border:0}
-.big{font-size:28px;font-weight:bold}
-.gold{color:#e0bd65}
-.green{color:#20d68a}
-.red{color:#ff5555}
-.yellow{color:#f4c542}
-.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #333;gap:10px}
-small{color:#aaa}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08090d;color:#eee;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px 16px;
+ background:linear-gradient(120deg,#17130a,#08090d);
+ border-bottom:1px solid #b58b32;
+}
+.brand{color:#e7bd57;font-size:22px;font-weight:bold}
+.sub{color:#999;font-size:11px;margin-top:5px}
+main{padding:14px;max-width:1000px;margin:auto}
+.card{
+ background:#11141b;border:1px solid #39301d;
+ border-radius:13px;padding:14px;margin-bottom:14px;
+}
+.gold{color:#e6bd59}
+.price{font-size:30px;font-weight:bold;color:#e6bd59}
+.muted{color:#999;font-size:12px}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+button{
+ background:#201b10;color:#e6bd59;
+ border:1px solid #94712c;border-radius:7px;
+ padding:10px 14px;font-weight:bold;
+}
+button.active{background:#bd9239;color:#111}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.signal{
+ padding:16px;border-radius:10px;font-weight:bold;
+ font-size:21px;text-align:center;
+}
+.buy{background:#103b2c;color:#4ade80}
+.sell{background:#451d24;color:#ff7777}
+.wait{background:#302919;color:#e6bd59}
+.chart{width:100%;height:480px}
+.widget{width:100%;min-height:380px}
+footer{text-align:center;color:#777;padding:20px;font-size:11px}
 </style>
 </head>
-<body>
 
+<body>
 <header>
-<h1>TRADER TAIWAN 🇹🇼</h1>
-<p>GOLD ANALYSIS • XAUUSD</p>
-<small>AUTOMATED TRADING SIGNAL</small>
+ <div class="brand">◆ TRADER TAIWAN GOLD</div>
+ <div class="sub">PROFESSIONAL GOLD ANALYSIS SYSTEM</div>
 </header>
 
-<div class="card">
-<h2>LIVE GOLD CHART</h2>
-<select id="tf" onchange="loadAll()">
-<option value="5m">M5</option>
-<option value="15m">M15</option>
-<option value="1h">H1</option>
-</select>
-<div id="chart"></div>
-</div>
+<main>
+ <section class="card">
+  <div class="muted">MARKET</div>
+  <div class="price">XAUUSD</div>
+  <div class="muted">Gold / US Dollar · TradingView</div>
+ </section>
 
-<div class="card">
-<h2>🤖 AUTOMATIC BUY / SELL</h2>
-<p>Current XAUUSD Price</p>
-<div id="price" class="big gold">Loading...</div>
-<div class="line"><span>Signal</span><b id="signal">WAIT</b></div>
-<div class="line"><span>EMA 50</span><b id="ema50">-</b></div>
-<div class="line"><span>EMA 200</span><b id="ema200">-</b></div>
-<div class="line"><span>RSI 14</span><b id="rsi">-</b></div>
-<div class="line"><span>Timeframe</span><b id="timeframe">M5</b></div>
-<div class="line"><span>Last candle</span><b id="candleTime">-</b></div>
-<p id="reason" class="gold">Menunggu data...</p>
-<small id="status">Menghubungkan ke data harga...</small>
-</div>
+ <section class="card">
+  <div class="gold"><b>TIMEFRAME</b></div>
+  <div class="controls">
+   <button onclick="changeTF('5')" id="tf5" class="active">M5</button>
+   <button onclick="changeTF('15')" id="tf15">M15</button>
+   <button onclick="changeTF('60')" id="tf60">H1</button>
+   <button onclick="changeTF('240')" id="tf240">H4</button>
+  </div>
+ </section>
 
-<div class="card">
-<h2>🎯 ENTRY / SL / TP</h2>
-<div class="line"><span>Entry</span><b id="entry">-</b></div>
-<div class="line"><span>Stop Loss</span><b id="sl">-</b></div>
-<div class="line"><span>Take Profit</span><b id="tp">-</b></div>
-<small>Target rasio risiko/imbalan 1:2. Level bersifat indikatif.</small>
-</div>
+ <section class="card">
+  <div class="gold"><b>LIVE XAUUSD CHART</b></div>
+  <div class="chart" id="chart"></div>
+ </section>
 
-<footer style="text-align:center;color:#b9974c;padding:20px">
-TRADER TAIWAN © 2026
+ <section class="card">
+  <div class="gold"><b>TECHNICAL ANALYSIS OTOMATIS</b></div>
+  <p class="muted">Rekomendasi teknikal TradingView berdasarkan indikator pasar.</p>
+  <div class="widget" id="analysis"></div>
+ </section>
+
+ <section class="card">
+  <div class="gold"><b>INDIKATOR ANALISIS</b></div>
+  <div class="grid">
+   <div><p class="muted">EMA 50</p><b class="gold">Moving Average</b></div>
+   <div><p class="muted">EMA 200</p><b class="gold">Trend Filter</b></div>
+   <div><p class="muted">RSI 14</p><b class="gold">Momentum</b></div>
+   <div><p class="muted">MACD</p><b class="gold">Trend Momentum</b></div>
+  </div>
+ </section>
+
+ <section class="card">
+  <div class="gold"><b>TRADING PLAN</b></div>
+  <div class="muted">
+   Gunakan hasil Technical Analysis untuk menilai peluang.
+   Entry, SL dan TP harus diperiksa berdasarkan chart dan
+   manajemen risiko sebelum membuka posisi.
+  </div>
+ </section>
+</main>
+
+<footer>
+ TRADER TAIWAN GOLD © 2026<br>
+ Analysis tool only · Not financial advice
 </footer>
 
 <script>
-const API="https://biquote.io/api";
+let timeframe = "5";
 
-function EMA(values,period){
- if(values.length<period)return null;
- const k=2/(period+1);
- let e=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
- for(let i=period;i<values.length;i++)
- e=values[i]*k+e*(1-k);
- return e;
+function loadChart(){
+ document.getElementById("chart").innerHTML = "";
+ const box = document.createElement("div");
+ box.className = "tradingview-widget-container";
+ box.style.height = "100%";
+ box.innerHTML = '<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>';
+ document.getElementById("chart").appendChild(box);
+
+ const script = document.createElement("script");
+ script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+ script.async = true;
+ script.innerHTML = JSON.stringify({
+  autosize:true,
+  symbol:"FOREXCOM:XAUUSD",
+  interval:timeframe,
+  timezone:"Asia/Taipei",
+  theme:"dark",
+  style:"1",
+  locale:"id",
+  allow_symbol_change:true,
+  calendar:false,
+  support_host:"https://www.tradingview.com"
+ });
+ box.appendChild(script);
 }
 
-function RSI(values,period=14){
- if(values.length<=period)return null;
- let gain=0,loss=0;
- for(let i=1;i<=period;i++){
-  let d=values[i]-values[i-1];
-  gain+=Math.max(d,0);
-  loss+=Math.max(-d,0);
- }
- let ag=gain/period,al=loss/period;
- for(let i=period+1;i<values.length;i++){
-  let d=values[i]-values[i-1];
-  ag=(ag*(period-1)+Math.max(d,0))/period;
-  al=(al*(period-1)+Math.max(-d,0))/period;
- }
- if(al===0)return 100;
- return 100-(100/(1+ag/al));
+function loadAnalysis(){
+ const box = document.getElementById("analysis");
+ box.innerHTML = "";
+ const container = document.createElement("div");
+ container.className = "tradingview-widget-container";
+ container.innerHTML = '<div class="tradingview-widget-container__widget"></div>';
+ box.appendChild(container);
+
+ const script = document.createElement("script");
+ script.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+ script.async = true;
+ script.innerHTML = JSON.stringify({
+  interval:timeframe,
+  width:"100%",
+  isTransparent:true,
+  height:"380",
+  symbol:"FOREXCOM:XAUUSD",
+  showIntervalTabs:true,
+  displayMode:"single",
+  locale:"id",
+  colorTheme:"dark"
+ });
+ container.appendChild(script);
 }
 
-function format(x){
- return Number(x).toFixed(2);
+function changeTF(value){
+ timeframe=value;
+ document.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+ document.getElementById("tf"+value).classList.add("active");
+ loadChart();
+ loadAnalysis();
 }
 
-function changeChart(){
- const tf=document.getElementById("tf").value;
- const interval=tf==="5m"?"5":tf==="15m"?"15":"60";
- document.getElementById("chart").innerHTML=
- '<iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval='+interval+'&theme=dark&style=1&timezone=Asia%2FTaipei&hidesidetoolbar=0&withdateranges=1"></iframe>';
-}
-
-async function loadAll(){
- changeChart();
- const tf=document.getElementById("tf").value;
- document.getElementById("timeframe").innerText=tf.toUpperCase();
- document.getElementById("status").innerText="Mengambil data XAUUSD...";
- document.getElementById("signal").innerText="WAIT";
- document.getElementById("reason").innerText="Menghitung indikator...";
-
- try{
-  const [candleResponse,tickResponse]=await Promise.all([
-   fetch(API+"/XAUUSD/ohlc?interval="+tf+"&limit=300"),
-   fetch(API+"/XAUUSD")
-  ]);
-
-  if(!candleResponse.ok||!tickResponse.ok)
-   throw new Error("Data API tidak tersedia");
-
-  const data=await candleResponse.json();
-  const tick=await tickResponse.json();
-
-  document.getElementById("price").innerText=
-   format(tick.mid);
-
-  let bars=data.bars
-   .filter(b=>!b.isOpen)
-   .sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));
-
-  if(bars.length<200){
-   document.getElementById("status").innerText=
-    "Data diterima, tetapi candle belum cukup untuk EMA 200.";
-   document.getElementById("reason").innerText=
-    "WAIT — dibutuhkan minimal 200 candle tertutup.";
-   document.getElementById("signal").innerText="WAIT";
-   return;
-  }
-
-  const closes=bars.map(b=>Number(b.close));
-  const e50=EMA(closes,50);
-  const e200=EMA(closes,200);
-  const r=RSI(closes,14);
-  const last=bars[bars.length-1];
-  const close=Number(last.close);
-
-  document.getElementById("ema50").innerText=format(e50);
-  document.getElementById("ema200").innerText=format(e200);
-  document.getElementById("rsi").innerText=format(r);
-  document.getElementById("candleTime").innerText=
-   new Date(last.openTime).toLocaleString("id-ID");
-
-  const ms=tf==="5m"?300000:tf==="15m"?900000:3600000;
-  const age=Date.now()-(new Date(last.openTime).getTime()+ms);
-
-  if(age>ms*2){
-   document.getElementById("reason").innerText=
-    "WAIT — candle terakhir sudah terlalu lama.";
-   document.getElementById("status").innerText=
-    "Data mungkin tidak aktual atau pasar sedang tutup.";
-   return;
-  }
-
-  let signal="WAIT",reason="Belum ada konfirmasi arah.";
-t
-  if(close>e50&&e50>e200&&r>50){
-   signal="BUY";
-   reason="Trend bullish dan RSI di atas 50.";
-  }
-  else if(close<e50&&e50<e200&&r<50){
-   signal="SELL";
-   reason="Trend bearish dan RSI di bawah 50.";
-  }
-
-  const el=document.getElementById("signal");
-  el.innerText=signal;
-  el.className=signal==="BUY"?"green":
-   signal==="SELL"?"red":"yellow";
-
-  document.getElementById("reason").innerText=reason;
-
-  let entry="-",sl="-",tp="-";
-
-  if(signal!=="WAIT"){
-   const recent=bars.slice(-10);
-   const stop=signal==="BUY"
-    ?Math.min(...recent.map(b=>Number(b.low)))
-    :Math.max(...recent.map(b=>Number(b.high)));
-
-   const risk=Math.abs(close-stop);
-
-   if(risk>0){
-    entry=format(close);
-    sl=format(stop);
-    tp=format(signal==="BUY"
-     ?close+2*risk:close-2*risk);
-   }
-  }
-
-  document.getElementById("entry").innerText=entry;
-  document.getElementById("sl").innerText=sl;
-  document.getElementById("tp").innerText=tp;
-  document.getElementById("status").innerText=
-   "Data berhasil diperbarui • Sumber: Biquote";
-
- catch(error){
-  console.error("ERROR XAUUSD:", error);
-
-  document.getElementById("status").textContent =
-    "GAGAL MEMUAT DATA: " + error.message;
-
-  document.getElementById("signal").textContent = "ERROR";
-  document.getElementById("signal").className = "signal sell";
-}
-}
-
-loadAll();
-setInterval(loadAll,60000);
+loadChart();
+loadAnalysis();
 </script>
 </body>
 </html>
