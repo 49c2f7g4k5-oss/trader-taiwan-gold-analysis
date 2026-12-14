@@ -8,12 +8,12 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#eee;font-family:Arial,sans-serif}
-header{padding:22px 15px;text-align:center;background:#111;border-bottom:1px solid #b99537}
+header{padding:22px 15px;-align:center;background:#111;border-bottom:1px solid #b99537}
 h1{color:#e4bd57;font-size:22px;margin:0}
 header p{color:#aaa;font-size:12px}
 main{padding:15px;max-width:950px;margin:auto}
 .card{background:#141414;border:1px solid #37302a;border-radius:12px;padding:15px;margin-bottom:15px}
-h2{font-size:16px;color:#e4bd57;margin-top:0}
+h2{font-size:16px;colore4bd57;margin-top:0}
 iframe{width:100%;height:430px;border:0;border-radius:8px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 label{display:block;color:#aaa;font-size:12px;margin:10px 0 5px}
@@ -99,15 +99,8 @@ calc.innerText='Risiko: '+risk.toFixed(2)+' | Target: '+reward.toFixed(2)+' | Ri
 function savePlan(){
 let data=JSON.parse(localStorage.getItem('plans')||'[]');
 data.unshift({date:new Date().toLocaleString('id-ID'),tf:tf.value,signal:signal.innerText,notes:notes.value});
-localStorage.setItem('plans',JSON.stringify(data));
+localStorage.setItem('plans',JSON.stri(data));
 showHistory();
 }
 function showHistory(){
-let data=JSON.parse(localStorage.getItem('plans')||'[]');
-history.innerHTML=data.map(x=>'<div class="history"><b>'+x.date+' • '+x.tf+' • '+x.signal+'</b><br>'+x.notes+'</div>').join('')||'Belum ada riwayat.';
-}
-function clearHistory(){if(confirm('Hapus semua riwayat?')){localStorage.removeItem('plans');showHistory()}}
-showHistory();
-</script>
-</body>
-</html>
+let 
