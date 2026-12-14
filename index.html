@@ -3,104 +3,40 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TRADER TAIWAN GOLD ANALYSIS</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#eee;font-family:Arial,sans-serif}
-header{padding:22px 15px;-align:center;background:#111;border-bottom:1px solid #b99537}
-h1{color:#e4bd57;font-size:22px;margin:0}
-header p{color:#aaa;font-size:12px}
-main{padding:15px;max-width:950px;margin:auto}
-.card{background:#141414;border:1px solid #37302a;border-radius:12px;padding:15px;margin-bottom:15px}
-h2{font-size:16px;colore4bd57;margin-top:0}
-iframe{width:100%;height:430px;border:0;border-radius:8px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-label{display:block;color:#aaa;font-size:12px;margin:10px 0 5px}
-input,select,textarea{width:100%;padding:12px;background:#080808;color:white;border:1px solid #51452b;border-radius:7px;font-size:15px}
-button{background:#c49b36;color:#111;border:0;border-radius:7px;padding:12px;font-weight:bold;width:100%;margin-top:12px}
-.result{color:#e4bd57;font-size:18px;font-weight:bold;margin-top:12px}
-.small{font-size:11px;color:#888}
-.history{border-top:1px solid #333;padding:10px 0;font-size:13px}
-@media(max-width:500px){.grid{grid-template-columns:1fr}iframe{height:380px}}
+body{margin:0;background:#080808;color:#fff;font-family:Arial}
+header{text-align:center;padding:20px;color:#d6ad45}
+h1{font-size:24px}
+.card{margin:12px;padding:12px;background:#151515;border:1px solid #80652b;border-radius:12px}
+h2{color:#d6ad45}
+iframe{width:100%;height:500px;border:0}
+select{background:#222;color:white;padding:12px;width:100%;border:1px solid #d6ad45}
 </style>
 </head>
 <body>
 <header>
 <h1>TRADER TAIWAN 🇹🇼</h1>
-<p>GOLD ANALYSIS • XAUUSD • SMART TRADING</p>
+<p>GOLD ANALYSIS • XAUUSD</p>
 </header>
-<main>
 <div class="card">
-<h2>LIVE XAUUSD CHART</h2>
-<div class="small">Grafik TradingView • Harga mengikuti feed TradingView yang tersedia.</div>
-<iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=080808&theme=dark&style=1&timezone=Asia%2FTaipei&withdateranges=1&hideideas=1"></iframe>
+<h2>LIVE GOLD CHART</h2>
+<select id="tf" onchange="changeChart()">
+<option value="5">M5</option>
+<option value="15">M15</option>
+<option value="60">H1</option>
+<option value="240">H4</option>
+</select>
+<div id="chart"></div>
 </div>
-
-<div class="card">
-<h2>ANALISIS MULTI TIMEFRAME</h2>
-<div class="grid">
-<div><label>Timeframe</label><select id="tf"><option>M5</option><option>M15</option><option>H1</option></select></div>
-<div><label>Trend EMA 50/200</label><select id="trend"><option>Bullish</option><option>Bearish</option><option>Sideways</option></select></div>
-<div><label>RSI 14</label><input id="rsi" type="number" placeholder="Contoh: 55"></div>
-<div><label>Area Support</label><input id="support" type="number" step="0.01" placeholder="Harga support"></div>
-<div><label>Area Resistance</label><input id="resistance" type="number" step="0.01" placeholder="Harga resistance"></div>
-<div><label>Konfirmasi candle</label><select id="candle"><option>Belum ada</option><option>Bullish</option><option>Bearish</option></select></div>
-</div>
-<button onclick="analyze()">ANALISIS SEKARANG</button>
-<div id="signal" class="result">Menunggu input analisis...</div>
-<p class="small">Sinyal ini merupakan hasil aturan sederhana berdasarkan input manual, bukan rekomendasi atau jaminan profit.</p>
-</div>
-
-<div class="card">
-<h2>KALKULATOR ENTRY • SL • TP</h2>
-<div class="grid">
-<div><label>Posisi</label><select id="side"><option>BUY</option><option>SELL</option></select></div>
-<div><label>Entry</label><input id="entry" type="number" step="0.01"></div>
-<div><label>Stop Loss</label><input id="sl" type="number" step="0.01"></div>
-<div><label>Take Profit</label><input id="tp" type="number" step="0.01"></div>
-</div>
-<button onclick="calculate()">HITUNG RISK REWARD</button>
-<div id="calc" class="result"></div>
-</div>
-
-<div class="card">
-<h2>SIMPAN RENCANA TRADING</h2>
-<label>Catatan analisis</label>
-<textarea id="notes" rows="3" placeholder="Alasan entry, konfirmasi, dan rencana trading..."></textarea>
-<button onclick="savePlan()">SIMPAN ANALISIS</button>
-</div>
-
-<div class="card">
-<h2>RIWAYAT ANALISIS</h2>
-<div id="history"></div>
-<button onclick="clearHistory()">HAPUS RIWAYAT</button>
-</div>
-<p class="small">TRADER TAIWAN GOLD ANALYSIS • Gunakan manajemen risiko. Trading XAUUSD memiliki risiko kehilangan modal.</p>
-</main>
 <script>
-function analyze(){
-let trend=document.getElementById('trend').value;
-let rsi=Number(document.getElementById('rsi').value);
-let candle=document.getElementById('candle').value;
-let signal='BELUM ADA KONFIRMASI';
-if(trend==='Bullish' && rsi>50 && rsi<70 && candle==='Bullish')signal='POTENSI BUY';
-if(trend==='Bearish' && rsi<50 && rsi>30 && candle==='Bearish')signal='POTENSI SELL';
-document.getElementById('signal').innerText=signal;
+function changeChart(){
+let tf=document.getElementById("tf").value;
+document.getElementById("chart").innerHTML=
+'<iframe src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=OANDA%3AXAUUSD&interval='+tf+'&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=080808&theme=dark&style=1&timezone=Asia%2FTaipei&withdateranges=1&hideideas=1&studies=MASimple%40tv-basicstudies"></iframe>';
 }
-function calculate(){
-let e=Number(entry.value),s=Number(sl.value),t=Number(tp.value);
-let buy=side.value==='BUY';
-let risk=buy?e-s:s-e;
-let reward=buy?t-e:e-t;
-if(!e||risk<=0||reward<=0){calc.innerText='Periksa kembali Entry, SL, dan TP.';return}
-calc.innerText='Risiko: '+risk.toFixed(2)+' | Target: '+reward.toFixed(2)+' | Risk Reward: 1:'+ (reward/risk).toFixed(2);
-}
-function savePlan(){
-let data=JSON.parse(localStorage.getItem('plans')||'[]');
-data.unshift({date:new Date().toLocaleString('id-ID'),tf:tf.value,signal:signal.innerText,notes:notes.value});
-localStorage.setItem('plans',JSON.stri(data));
-showHistory();
-}
-function showHistory(){
-let 
+changeChart();
+</script>
+</body>
+</html>
